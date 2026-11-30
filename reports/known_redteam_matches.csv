@@ -1,0 +1,3 @@
+timestamp,source_account,source_computer,destination_computer,event_type,outcome,detection_type
+150885,U620@DOM1,C17693,C1003,LogOn,Success,Known Red-Team Event Match
+151036,U748@DOM1,C17693,C305,LogOn,Success,Known Red-Team Event Match

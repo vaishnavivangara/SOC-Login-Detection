@@ -1,0 +1,2 @@
+timestamp,source_account,destination_account,source_computer,destination_computer,authentication_type,logon_type,event_type,outcome
+150885,U620@DOM1,U620@DOM1,C17693,C1003,NTLM,Network,LogOn,Success
