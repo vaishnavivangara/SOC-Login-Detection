@@ -1,85 +1,86 @@
+# 🛡️ SOC Threat Monitor
+### Interactive Security Operations Center Dashboard | Python | Streamlit | Threat Detection
 
-# SOC Analyst Project: Suspicious Login Detection System
+**SOC Threat Monitor** is a Python-based cybersecurity application designed to analyze authentication logs, identify suspicious login behavior, investigate security alerts, and visualize potential threats.
 
-## Project Overview
+The project began as a command-line suspicious login detection system using real authentication data from Los Alamos National Laboratory (LANL). It has since evolved into an interactive, publicly deployed SOC monitoring application.
 
-A Python-based Security Operations Center (SOC) project
-that analyzes authentication logs to identify suspicious
-login patterns and correlate authentication events with
-known red-team activity.
+### 🌐 Live Demo
 
-The project uses the Los Alamos National Laboratory (LANL)
-authentication and red-team datasets.
+**[Launch SOC Threat Monitor](https://soc-threat-monitor-vaishnavi.streamlit.app)**
 
-It demonstrates log analysis, threat detection,
-security event correlation, automated testing,
-and incident investigation.
+**[View GitHub Repository](https://github.com/vaishnavivangara/SOC-Login-Detection)**
 
-## Key Features
+Visitors can explore the application through its interactive dashboard and sample authentication data without downloading the original LANL datasets.
 
-- Processes compressed authentication logs using Python
-- Detects repeated failed login attempts
-- Uses a sliding time window for detection
-- Implements alert cooldowns
-- Tracks activity by source computer and account
-- Exports security alerts to CSV
-- Identifies frequently alerted computers and accounts
-- Generates a Markdown SOC investigation report
-- Correlates authentication events with known red-team activity
-- Includes 12 automated unit tests
+---
 
-## Technologies Used
+## 🚀 Key Features
 
-- Python 3
-- CSV
-- gzip
-- collections (Counter, defaultdict, deque)
-- pathlib
-- unittest
-- Visual Studio Code
-- Git and GitHub
+The application includes seven sections:
 
-## Detection Rule 1: Suspicious Failed Logins
+| Module | Functionality |
+|---|---|
+| 📊 Dashboard | Displays an overview of security alerts and authentication activity |
+| 📤 Upload & Analyze | Accepts CSV authentication logs, supports column mapping, and runs threat detection |
+| ⚙️ Detection Rules | Explains detection logic and configurable thresholds |
+| 🔎 Investigation Center | Supports investigation of generated security alerts |
+| 🌐 Network Explorer | Visualizes relationships between computers and authentication activity |
+| 🎓 SOC Training Lab | Provides interactive security analysis exercises |
+| 📄 Reports | Generates downloadable security reports |
 
-The system generates an alert when:
+### Flexible CSV Log Processing
 
-- At least 5 failed LogOn events occur
-- Within a 300-second sliding window
-- For the same source computer and source account
+The application includes a log normalization module that:
 
-A 300-second cooldown limits repeated alerts.
+- Recognizes common variations in authentication log column names.
+- Suggests mappings to a standardized schema.
+- Allows users to manually adjust column mappings.
+- Normalizes supported authentication event values.
+- Displays a normalized data preview before analysis.
 
-The system clears accumulated failures after generating
-an alert to avoid immediately reusing the same failures.
+This makes the application more flexible than a detector that accepts only one fixed CSV format.
 
-### Example Alert
+---
 
-```text
-ALERT: C2653
-Account: C2653$@DOM1
-Failed logons: 5
-Timestamp: 62
-```
+## 🔍 Threat Detection Engine
 
-## Detection Rule 2: Known Red-Team Event Correlation
+The system includes three authentication-focused detection capabilities.
 
-The project compares authentication events against
-the labeled LANL red-team dataset.
+### 1. Suspicious Failed Login Detection
 
-Exact matching uses:
+Detects repeated failed authentication attempts using a sliding time window.
 
-- Timestamp
-- Source account
-- Source computer
-- Destination computer
+The original detector uses:
 
-This correlation identifies events already present in
-the labeled dataset. It is not an independent detector
-of previously unknown attacks.
+- A threshold of five failed login events.
+- A 300-second detection window.
+- Source computer and account correlation.
+- A 300-second alert cooldown.
 
-## Results
+This approach can help identify potentially suspicious authentication patterns while reducing repeated alerts.
 
-### Failed-Login Detection
+### 2. Password Spraying Detection
+
+Identifies authentication failure patterns involving multiple accounts.
+
+The advanced detection engine includes a configurable account threshold, with a default of five accounts.
+
+### 3. Successful Login After Repeated Failures
+
+Identifies successful authentication activity following multiple failed login attempts.
+
+The advanced detection engine includes a configurable failure threshold, with a default of three failures.
+
+**Important:** Generated alerts indicate potentially suspicious activity, not confirmed security compromises.
+
+---
+
+## 📊 Real-World Dataset Analysis
+
+The original research component uses the **Los Alamos National Laboratory (LANL)** authentication and labeled red-team datasets.
+
+### Authentication Log Analysis
 
 | Metric | Result |
 |---|---:|
@@ -89,158 +90,254 @@ of previously unknown attacks.
 | Unique alerted source accounts | 10 |
 | Invalid records | 0 |
 
-### Red-Team Investigation
+These figures represent the original offline LANL analysis, not the number of events processed by every visitor to the deployed dashboard.
+
+### Red-Team Event Correlation
 
 | Metric | Result |
 |---|---:|
 | Red-team records loaded | 749 |
 | Unique red-team signatures | 715 |
-| Exact matches in extracted window | 2 |
+| Exact matches in extracted authentication window | 2 |
 
-The two matched authentication events were successful
-logons involving source computer C17693.
+The two matched authentication events were successful logons involving source computer `C17693`.
 
-This demonstrates a limitation of failed-login-only
-detection: malicious activity can also involve
-successful authentication.
+This finding highlights an important limitation of failed-login-only detection: malicious activity can also involve successful authentication.
 
-## Automated Testing
+The red-team correlation component uses exact matches across timestamps, source accounts, source computers, and destination computers. It is not an independent method for discovering previously unknown attacks.
 
-The project includes 12 unit tests covering:
+---
 
-1. Below-threshold activity
-2. Detection threshold
-3. Sliding-window expiration
-4. Alert cooldown
-5. Alert after cooldown
-6. Successful logins ignored
-7. Account isolation
-8. Source computer isolation
-9. Prevention of double-counting
-10. Cooldown boundary
-11. Sliding-window boundary
-12. Non-login events ignored
+## 🛠️ Technology Stack
 
-Run the tests:
+| Technology | Purpose |
+|---|---|
+| Python | Authentication log processing and detection logic |
+| Streamlit | Interactive web application |
+| Pandas | Data manipulation and CSV analysis |
+| NumPy | Numerical processing |
+| Plotly | Interactive charts |
+| NetworkX | Network relationship modeling |
+| PyVis | Interactive network visualization |
+| ReportLab | PDF report generation |
+| Git and GitHub | Version control and source code hosting |
+| Streamlit Community Cloud | Public application deployment |
 
-```bash
-python3 -m unittest discover -s tests -v
+Additional Python standard-library modules support compressed file processing, sliding-window detection, and automated testing.
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+Authentication Data
+       |
+       v
+CSV Upload / LANL Dataset Processing
+       |
+       v
+Column Mapping & Log Normalization
+       |
+       v
+Authentication Event Validation
+       |
+       v
+Threat Detection Engine
+       |
+       +-- Repeated Failed Logins
+       |
+       +-- Password Spraying
+       |
+       +-- Success After Failures
+       |
+       v
+Security Alerts
+       |
+       +-- Dashboard
+       +-- Investigation Center
+       +-- Network Explorer
+       +-- Security Reports
 ```
 
-## Project Structure
+The deployed application provides an interactive interface for exploring authentication activity, while the original research scripts support offline LANL dataset analysis.
+
+---
+
+## 📁 Project Structure
 
 ```text
 SOC-Login-Detection/
-├── scripts/
-│   ├── analyze_auth.py
-│   ├── analyze_redteam.py
-│   ├── analyze_alerts.py
-│   ├── detection_engine.py
-│   ├── detect_suspicious_logins.py
-│   ├── generate_investigation_report.py
-│   ├── compare_redteam.py
-│   ├── analyze_redteam_window.py
-│   ├── investigate_redteam_event.py
-│   └── detect_redteam_activity.py
-├── tests/
-│   └── test_detection.py
-├── reports/
-│   ├── suspicious_login_alerts.csv
-│   ├── soc_investigation_report.md
-│   ├── redteam_comparison.csv
-│   ├── redteam_event_investigation.csv
-│   └── known_redteam_matches.csv
-├── logs/
-│   └── raw/
+├── app.py
+├── requirements.txt
+├── README.md
 ├── .gitignore
-└── README.md
+├── .streamlit/
+│   └── config.toml
+├── scripts/
+│   ├── detection_engine.py
+│   ├── advanced_detection.py
+│   ├── log_normalizer.py
+│   ├── network_explorer.py
+│   ├── training_lab.py
+│   ├── training_lab_ui.py
+│   ├── report_generator.py
+│   └── [additional LANL analysis scripts]
+├── tests/
+│   ├── test_detection.py
+│   └── test_advanced_detection.py
+├── logs/
+└── reports/
 ```
 
-## How to Run
+Large raw authentication datasets and local development files are excluded from the public repository.
 
-1. Clone the repository.
-2. Download the LANL authentication and red-team datasets
-   from their authorized source.
-3. Place the compressed files in `logs/raw/`:
-   - `auth.txt.gz`
-   - `redteam.txt.gz`
-4. Run the failed-login detector:
+---
+
+## 💻 Running Locally
+
+### 1. Clone the Repository
 
 ```bash
-python3 scripts/detect_suspicious_logins.py
+git clone https://github.com/vaishnavivangara/SOC-Login-Detection.git
+cd SOC-Login-Detection
 ```
 
-5. Analyze alerts:
+### 2. Create a Virtual Environment
 
 ```bash
-python3 scripts/analyze_alerts.py
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-6. Generate the investigation report:
+On Windows, use the appropriate virtual environment activation command.
+
+### 3. Install Dependencies
 
 ```bash
-python3 scripts/generate_investigation_report.py
+python -m pip install -r requirements.txt
 ```
 
-7. Run the unit tests:
+### 4. Start the Application
 
 ```bash
-python3 -m unittest discover -s tests -v
+streamlit run app.py
 ```
 
-The red-team investigation scripts use extracted
-authentication-window files generated during analysis.
+Streamlit will display a local URL, typically:
 
-## Security Findings
+```text
+http://localhost:8501
+```
 
-Repeated failed logons were observed for several
-computer/account combinations.
+### 5. Explore the Dashboard
 
-The findings require additional investigation because
-failed authentication attempts may result from
-misconfiguration, outdated credentials, or malicious activity.
+Use the sample authentication dataset or upload a compatible CSV file.
 
-Separately, two successful authentication events matched
-known labeled red-team records.
+The normalized authentication schema includes:
 
-These findings illustrate the value of combining
-behavioral detection with threat intelligence and
-event correlation.
+```text
+timestamp
+source_computer
+source_account
+destination_computer
+event_type
+outcome
+```
 
-## Limitations
+For offline LANL research, download the datasets from an authorized source and follow the relevant analysis scripts.
 
-- Failed-login detection alone cannot identify every attack.
-- Detection results are not confirmed security incidents.
-- Red-team correlation requires labeled reference events.
-- The initial failed-login analysis used the first million
-  authentication records rather than the entire dataset.
-- Additional detection rules and broader validation would
-  improve coverage.
+---
 
-## Future Improvements
+## 🧪 Automated Testing
 
-- Add independent suspicious-successful-login detection
-- Develop SOC dashboards and visualizations
-- Add detection severity and risk scoring
-- Expand analysis to larger datasets
-- Evaluate false positives and detection coverage
-- Integrate alerts with SIEM-style workflows
+The project includes tests for authentication detection behavior, including:
 
-## Skills Demonstrated
+- Below-threshold authentication activity
+- Detection threshold boundaries
+- Sliding-window expiration
+- Alert cooldown behavior
+- Successful authentication handling
+- Account isolation
+- Source computer isolation
+- Prevention of double-counting
+- Non-login event handling
 
-- Security log analysis
+Additional tests cover advanced detection functionality.
+
+Run the test suite with:
+
+```bash
+python -m pytest tests/ -v
+```
+
+---
+
+## 🔐 Security Findings
+
+The original LANL analysis identified repeated failed authentication activity across several source computer and account combinations.
+
+However, repeated authentication failures are not necessarily malicious. They may also result from incorrect credentials, configuration problems, or automated processes.
+
+The separate red-team correlation analysis identified two successful authentication events matching labeled red-team activity.
+
+Together, these findings demonstrate why security monitoring benefits from combining behavioral detection, contextual investigation, and labeled threat information.
+
+---
+
+## ⚠️ Limitations
+
+- Authentication anomalies do not automatically confirm malicious activity.
+- Detection thresholds may require adjustment for different environments.
+- False positives and false negatives are possible.
+- The original LANL analysis used a subset of the complete authentication dataset.
+- Exact red-team correlation depends on available labeled reference data.
+- CSV normalization supports recognized formats and may require manual mapping for unfamiliar schemas.
+- The application is an educational SOC analysis tool, not a replacement for a production SIEM or endpoint detection platform.
+
+---
+
+## 🔮 Future Improvements
+
+- Expand support for additional authentication log formats.
+- Add more behavioral detection techniques.
+- Introduce severity-based alert prioritization.
+- Improve detection evaluation using labeled datasets.
+- Add richer investigation timelines.
+- Integrate with external security monitoring platforms.
+- Expand automated testing and deployment validation.
+
+---
+
+## 🎯 Skills Demonstrated
+
+**Security Operations**
+- Authentication log analysis
+- Suspicious activity detection
 - SOC alert investigation
-- Python scripting
-- Authentication anomaly detection
-- Sliding-window algorithms
 - Security event correlation
-- Automated unit testing
-- Technical security reporting
 
-## Disclaimer
+**Security Engineering**
+- Rule-based threat detection
+- Sliding-window algorithms
+- Data normalization
+- Automated testing
 
-This project is intended for educational cybersecurity
-research using the LANL dataset.
+**Software Development**
+- Python programming
+- Interactive dashboard development
+- Data visualization
+- PDF report generation
+- Git-based version control
+- Cloud deployment
 
-The dataset is not included in this repository.
-```
+---
+
+## 📚 Project Purpose
+
+This project was developed as a hands-on cybersecurity portfolio project to explore how SOC analysts and security engineers process authentication telemetry, identify suspicious patterns, and investigate alerts.
+
+The LANL datasets are used for educational security research and are not distributed with this repository.
+
+---
+
+**🌐 [Try the Live SOC Threat Monitor](https://soc-threat-monitor-vaishnavi.streamlit.app)**
