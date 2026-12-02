@@ -341,3 +341,6 @@ The LANL datasets are used for educational security research and are not distrib
 ---
 
 **🌐 [Try the Live SOC Threat Monitor](https://soc-threat-monitor-vaishnavi.streamlit.app)**
+### 📸 Dashboard Preview
+
+![SOC Threat Monitor Dashboard](screenshots/dashboard.png)
