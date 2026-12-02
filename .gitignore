@@ -1,8 +1,9 @@
+
 # Raw cybersecurity datasets
 logs/raw/
 logs/processed/
 
-# Python cache
+# Python cache files
 __pycache__/
 *.pyc
 *.pyo
@@ -12,10 +13,10 @@ venv/
 .venv/
 env/
 
-# macOS files
+# macOS system files
 .DS_Store
 
-# VS Code settings
+# IDE configuration
 .vscode/
 .idea/
 
@@ -23,8 +24,30 @@ env/
 *.tmp
 *.log
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-reports/redteam_window_events.csv
+# Pytest cache
+.pytest_cache/
+
+# Local AI assistant configuration
+.agents/
+.claude/
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+# Local application backups
+app_backup.py
+app_before_csv_mapping.py
+
+# Temporary development scripts
+update_uploader.py
+
+# Local generated reports
+reports/*.pdfreports/redteam_window_events.csv
