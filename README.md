@@ -344,3 +344,14 @@ The LANL datasets are used for educational security research and are not distrib
 ### 📸 Dashboard Preview
 
 ![SOC Threat Monitor Dashboard](screenshots/dashboard.png)
+
+### 📸 Application Screenshots
+
+#### 1. Security Operations Dashboard
+![SOC Threat Monitor Dashboard](screenshots/dashboard.png)
+
+#### 2. Upload & Analyze
+![Authentication Log Analysis](screenshots/upload-analysis.png)
+
+#### 3. Network Explorer
+![Authentication Network Visualization](screenshots/network-explorer.png)
